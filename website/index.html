@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<title>FreeGlyph: put your MacBook's notch to work</title>
+<meta name="description" content="A free Mac app that puts music, calls, clipboard history, files, timers and coding agents in your MacBook's notch.">
+<meta name="theme-color" content="#1733b8">
+<meta property="og:title" content="FreeGlyph: the best seat on your screen">
+<meta property="og:description" content="Music, calls, clipboard, files, timers and coding agents in your MacBook's notch. Free.">
+<meta property="og:image" content="https://abh1nav9.github.io/freeglyph/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="preload" href="fonts/onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="notch" id="notch" data-state="idle" data-face="classic">
+  <span class="eye" aria-hidden="true"><i></i></span><span class="eye" aria-hidden="true"><i></i></span>
+  <span class="line" aria-hidden="true"><b></b><span></span></span>
+  <button class="camera" type="button" aria-expanded="false" aria-controls="menu"><span class="hide">Menu</span></button>
+  <nav id="menu" aria-label="Main">
+    <a href="#features">Features</a><a href="#faces">Faces</a><a href="#install">Install</a><a href="#new">What's new</a><a href="https://github.com/abh1nav9/freeglyph">GitHub</a>
+  </nav>
+</div>
+
+<main id="main">
+<header class="hero" id="top">
+  <img class="still" src="img/hero.webp" width="2600" height="1976" alt="A microphone, headphones, folders, a stopwatch, a clipboard and three keyboard keys in a blue room">
+  <p class="corner"><a href="#top"><img src="img/icon.png" width="34" height="34" alt="">FreeGlyph</a><a href="https://github.com/abh1nav9/freeglyph">GitHub</a><a class="dl" href="https://github.com/abh1nav9/freeglyph/releases/latest/download/FreeGlyph.dmg">Download</a></p>
+  <div class="panel" id="panel">
+    <div class="tabs" aria-hidden="true"><i></i><i></i><i></i><i></i><span></span><i></i><i></i></div>
+    <div class="two">
+      <div class="music">
+        <div class="row"><i class="cover" aria-hidden="true"></i><div><b>Morning in Porto</b><small>A tune this page plays live</small></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+        <div class="track" aria-hidden="true"><i></i></div>
+        <div class="row center"><button class="play" type="button" aria-pressed="false"><span class="hide">Play the tune</span></button></div>
+      </div>
+      <div class="cal"><div class="row"><strong data-today="day">29</strong><div><b data-today="weekday">Tuesday</b><small data-today="month">December</small></div></div><ul><li>Design review<small>14:00</small></li><li>Call with Mira<small>16:30</small></li><li>Train home<small>18:05</small></li></ul></div>
+    </div>
+  </div>
+  <h1>The best seat<br>on your screen.</h1>
+  <div class="low"><p class="lead">Music, calls, clipboard, files, timers and coding agents, all in the one part of your MacBook that did nothing.</p>
+    <p class="get"><a class="big" href="https://github.com/abh1nav9/freeglyph/releases/latest/download/FreeGlyph.dmg">Download for Mac</a><small>Free. <span data-release="version">Latest version</span>, for macOS 14 or later</small></p></div>
+</header>
+
+<section class="belt" aria-label="Also in the notch"><ul id="also"><li>Calendar</li><li>Reminders</li><li>Weather</li><li>Lyrics</li><li>Mirror</li><li>Stopwatch</li><li>Downloads</li><li>Screenshots</li><li>Text from the screen</li><li>Snippets</li><li>Processor and memory</li><li>Volume</li><li>Brightness</li><li>Battery</li><li>Headphones</li></ul></section>
+
+<section class="rooms" id="features" aria-labelledby="features-title">
+  <h2 class="hide" id="features-title">Features</h2>
+
+  <article class="wide red" id="music">
+    <img src="img/phones.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Play anything</h3><p>Spotify, a browser tab, a podcast. The notch shows what's on, with lyrics that keep time. Press play: this page has a tune.</p></div>
+    <div class="toy"><div class="row"><i class="cover" aria-hidden="true"></i><div><b>Morning in Porto</b><small>A tune this page plays live</small></div><div class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+      <div class="track" aria-hidden="true"><i></i></div>
+      <div class="row center"><button class="play" type="button" aria-pressed="false"><span class="hide">Play the tune</span></button></div></div>
+  </article>
+
+  <article class="slim yellow">
+    <img src="img/watch.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Start it, forget it</h3><p>Set the time and scroll away. The countdown follows you, here and on your Mac.</p></div>
+    <div class="toy"><output class="clock" id="clock" for="minutes">25:00</output>
+      <label class="dial"><span class="hide">Minutes</span><input type="range" id="minutes" min="1" max="60" value="25"></label>
+      <div class="row"><button class="pill go" id="start" type="button">Start</button><button class="pill" id="reset" type="button">Reset</button></div></div>
+  </article>
+
+  <article class="slim pink" id="calls">
+    <img src="img/mic.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>"Wait, am I muted?"</h3><p>One button cuts the microphone itself, so it works in Zoom, Meet, FaceTime and the rest.</p></div>
+    <div class="toy"><div class="row"><div><b id="call-name">No call right now</b><small id="call-state">Start one and try the mute</small></div><output id="call-time"></output></div>
+      <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="row"><button class="pill go" id="call" type="button">Start a call</button><button class="pill" id="mute" type="button" aria-pressed="false" disabled>Mute</button></div></div>
+  </article>
+
+  <article class="wide sky">
+    <img src="img/board.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Copy this sentence</h3><p>Really, select some text here and copy it. The app keeps the last 50 things you copied, finds them as you type, and forgets them when you quit.</p></div>
+    <div class="toy"><div class="row"><b>Clipboard</b><input type="search" id="find" placeholder="Search" aria-label="Search the clipboard"></div>
+      <ul class="clips" id="clips"><li><button type="button">Flight lands 18:40, terminal 2</button></li><li><button type="button">git push --force-with-lease</button></li><li><button type="button">Thanks, I'll look at this today.</button></li></ul>
+      <small id="clip-note" role="status">Click one to copy it</small></div>
+  </article>
+
+  <article class="wide wine" id="agents">
+    <img src="img/bell.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>It rings for you</h3><p>Claude Code and Codex stop when they need a yes. Now the notch tells you, whichever app you're in, and shows how many tokens went today.</p></div>
+    <div class="toy"><div class="row"><b>payments-api</b><small id="agent-state">Idle</small></div>
+      <pre id="agent-log" role="status">Ask it to do something risky.</pre>
+      <div class="row"><button class="pill go" id="agent" type="button">Deploy to production</button><button class="pill" id="deny" type="button" hidden>No</button></div></div>
+  </article>
+
+  <article class="slim cream">
+    <img src="img/files.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Hold this a second</h3><p>Drop files on the notch, change windows, drag them back out. New screenshots and downloads can land there by themselves.</p></div>
+    <div class="toy" id="shelf"><div class="row"><b>Shelf</b><small id="shelf-count" role="status">2 things</small></div>
+      <ul class="things" id="things"><li draggable="true">holiday.png</li><li draggable="true">contract.pdf</li></ul>
+      <small>Drop a file here. It stays in this tab.</small></div>
+  </article>
+
+  <article class="slim green">
+    <img src="img/rack.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Who's on port 3000?</h3><p>See every server you left running, which folder it came from, and stop it from here.</p></div>
+    <div class="toy"><b>Local servers</b>
+      <ul class="servers" id="servers"><li><span><b>3000</b> storefront</span><button class="pill" type="button">Stop</button></li><li><span><b>5173</b> design-system</span><button class="pill" type="button">Stop</button></li><li><span><b>8000</b> payments-api</span><button class="pill" type="button">Stop</button></li></ul></div>
+  </article>
+
+  <article class="wide blue">
+    <img src="img/keys.webp" width="1400" height="1400" alt="" loading="lazy">
+    <div class="words"><h3>Or never touch the mouse</h3><p>Four shortcuts work from any app, and you can change every one of them.</p></div>
+    <div class="toy"><ul class="keys"><li><kbd>⌃⌥G</kbd>Open the notch</li><li><kbd>⌃⌥V</kbd>Search the clipboard</li><li><kbd>⌃⌥T</kbd>Copy text off the screen</li><li><kbd>⌃⌥M</kbd>Mute yourself in a call</li></ul></div>
+  </article>
+</section>
+
+<section class="faces" id="faces" aria-labelledby="faces-title">
+  <div><h2 id="faces-title">Make it yours.</h2>
+  <p>When nothing is on, the notch can rest quietly or keep an eye on your pointer. Pick a style and the one on this page wears it. In the app you can also use your own picture or GIF.</p>
+  <label class="tint">Colour <input type="color" id="tint" value="#ffffff"></label></div>
+  <div class="pick" role="group" aria-label="Style">
+    <button type="button" aria-pressed="true" data-face="classic"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Classic</b></button>
+    <button type="button" aria-pressed="false" data-face="sleepy"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Sleepy</b></button>
+    <button type="button" aria-pressed="false" data-face="robot"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Robot</b></button>
+    <button type="button" aria-pressed="false" data-face="happy"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Happy</b></button>
+    <button type="button" aria-pressed="false" data-face="cat"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Cat</b></button>
+    <button type="button" aria-pressed="false" data-face="googly"><span class="eye"><i></i></span><span class="eye"><i></i></span><b>Googly</b></button>
+  </div>
+</section>
+
+<section class="install" id="install" aria-labelledby="install-title">
+  <img src="img/icon.png" width="512" height="512" alt="The FreeGlyph icon: yellow, red and white bars held in a black notch" loading="lazy">
+  <div><h2 id="install-title">Take a seat.</h2>
+    <p class="get"><a class="big" href="https://github.com/abh1nav9/freeglyph/releases/latest/download/FreeGlyph.dmg">Download FreeGlyph</a><small><span data-release="version">Latest version</span><span data-release="date"></span>, <span data-release="size">about 4 MB</span>. No account.</small></p>
+    <ol>
+      <li><b>Drag it to Applications.</b> Then open it.</li>
+      <li><b>Let macOS know it's fine.</b> FreeGlyph isn't signed with a paid Apple certificate, so go to System Settings, Privacy &amp; Security, and click Open Anyway. That's once per version.</li>
+      <li><b>Move the pointer to the camera.</b> The notch opens.</li>
+    </ol></div>
+</section>
+
+<section class="split" id="new" aria-labelledby="new-title">
+  <h2 id="new-title">New<span data-release="heading"></span></h2>
+  <div><ul id="notes"><li>The notes for every version are on <a href="https://github.com/abh1nav9/freeglyph/releases">the releases page</a>.</li></ul><p>This page always has the latest version, and the app tells you when there's a new one.</p></div>
+</section>
+
+<section class="split" id="questions" aria-labelledby="questions-title">
+  <h2 id="questions-title">Fair questions</h2>
+  <div class="faq">
+    <details><summary>Does my Mac need a notch?</summary><p>No. Without one, FreeGlyph sits at the top centre of the screen. It needs macOS 14 or later, on Apple silicon or Intel.</p></details>
+    <details><summary>Will it slow my Mac down?</summary><p>At rest it uses about 40 MB of memory and next to no processor time. The views only work while they're open.</p></details>
+    <details><summary>What leaves my Mac?</summary><p>Song details go to lrclib.net for lyrics, the city you search for goes to open-meteo.com for weather, and GitHub is asked once a day for a new version. You can turn off lyrics and update checks, and weather waits until you choose a city. There's no tracking.</p></details>
+    <details><summary>Does it listen to my calls?</summary><p>No. macOS tells it which app is using the microphone, and that's all it knows. It never asks for microphone access.</p></details>
+    <details><summary>Why does macOS warn me?</summary><p>Apple charges developers yearly to have apps checked, and this one is free. The source code is public, so you can read it or build it yourself.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><p>FreeGlyph is an independent project and isn't affiliated with Apple.</p>
+  <ul><li><a href="https://github.com/abh1nav9/freeglyph">Source code</a></li><li><a href="https://github.com/abh1nav9/freeglyph/releases">All versions</a></li><li><a href="https://github.com/abh1nav9/freeglyph/issues">Report a problem</a></li><li><a href="#top">Back to top</a></li></ul></div>
+  <p class="huge" aria-hidden="true">FreeGlyph</p>
+</footer>
+</body>
+</html>

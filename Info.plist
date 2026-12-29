@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>FreeGlyph</string>
+	<key>CFBundleIconFile</key>
+	<string>AppIcon</string>
+	<key>CFBundleIdentifier</key>
+	<string>local.freeglyph</string>
+	<key>CFBundleName</key>
+	<string>FreeGlyph</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.4</string>
+	<key>CFBundleVersion</key>
+	<string>5</string>
+	<key>LSMinimumSystemVersion</key>
+	<string>14.0</string>
+	<key>LSUIElement</key>
+	<true/>
+	<key>NSAppleEventsUsageDescription</key>
+	<string>FreeGlyph can pause and skip Spotify or Apple Music while another app is also playing.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>FreeGlyph shows your upcoming events in the notch.</string>
+	<key>NSCameraUsageDescription</key>
+	<string>FreeGlyph shows your camera when you open the mirror. Nothing is recorded.</string>
+	<key>NSDesktopFolderUsageDescription</key>
+	<string>FreeGlyph puts new screenshots on its shelf when you turn that on.</string>
+	<key>NSDocumentsFolderUsageDescription</key>
+	<string>FreeGlyph puts new screenshots on its shelf when you turn that on.</string>
+	<key>NSDownloadsFolderUsageDescription</key>
+	<string>FreeGlyph puts finished downloads on its shelf when you turn that on.</string>
+	<key>NSRemindersFullAccessUsageDescription</key>
+	<string>FreeGlyph lists your reminders and marks them done when you tick them.</string>
+</dict>
+</plist>

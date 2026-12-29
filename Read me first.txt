@@ -1,0 +1,25 @@
+FreeGlyph
+
+1. Drag FreeGlyph to Applications and open it.
+2. macOS will say it can't verify the app, because it isn't signed with a paid
+   Apple developer certificate. Open System Settings > Privacy & Security,
+   scroll down and click "Open Anyway". You do this once
+   for each version.
+3. Move the pointer to the notch (or the top centre of the screen) to open it.
+
+Needs macOS 14 or later, on Apple silicon or Intel.
+Or press Control-Option-G. The gear in the notch opens Settings.
+Control-Option-V opens your clipboard history: type to search, Return to paste.
+Pasting for you needs Accessibility access; without it, a click copies instead.
+Control-Option-T copies text from any part of the screen. macOS asks for Screen
+Recording access the first time; reopen FreeGlyph after allowing it.
+Control-Option-M mutes your microphone during a call, in any app.
+Screenshots, downloads and Claude Code or Codex alerts are off until you turn
+them on in Settings > Alerts.
+To quit completely, right-click the notch and choose Quit FreeGlyph. Quit is also
+in the menu bar icon and in Settings > General. Quit before you replace the app
+or move it to the Trash.
+
+Volume and brightness show in the notch without any permission. To hide the macOS
+overlay too, choose Allow in Settings > Alerts. After installing a newer version,
+macOS needs that permission again, and the one for pasting.

@@ -1,0 +1,5 @@
+.DS_Store
+/dist/
+# Other people's software and private notes: never publish these.
+/dmg/
+/skills/
