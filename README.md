@@ -2,7 +2,7 @@
 
 A free Mac app that puts your MacBook's notch to work. Move the pointer to the camera and it opens.
 
-![FreeGlyph: the best seat on your screen](website/img/share.jpg)
+![FreeGlyph: your whole day fits in the notch](website/img/share.jpg)
 
 **[Download the latest version](https://github.com/abh1nav9/freeglyph/releases/latest/download/FreeGlyph.dmg)** or see the [website](https://abh1nav9.github.io/freeglyph/).
 
@@ -74,6 +74,6 @@ GitHub Actions builds the app and publishes the release. The website's download 
 
 ## Credits
 
-Reading what's playing uses [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) (BSD 3-Clause), with changes marked "added by FreeGlyph". The website uses Onest, under the SIL Open Font License. The pictures and the icon were made for this project.
+Reading what's playing uses [mediaremote-adapter](https://github.com/ungive/mediaremote-adapter) (BSD 3-Clause), with changes marked "added by FreeGlyph". The website uses Onest and Hedvig Letters Serif, both under the SIL Open Font License. The pictures and the icon were made for this project.
 
 FreeGlyph is an independent project and isn't affiliated with Apple.

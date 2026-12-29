@@ -2,6 +2,10 @@
 
 Each version's list becomes its release notes on GitHub and on the website.
 
+## 1.4.1
+
+- A new icon: the notch, keeping an eye on the valley from the new website.
+
 ## 1.4
 
 - New screenshots and finished downloads can land on the shelf by themselves, with download progress beside the camera.
