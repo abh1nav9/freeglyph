@@ -14,6 +14,9 @@ Pasting for you needs Accessibility access; without it, a click copies instead.
 Control-Option-T copies text from any part of the screen. macOS asks for Screen
 Recording access the first time; reopen FreeGlyph after allowing it.
 Control-Option-M mutes your microphone during a call, in any app.
+The voice assistant is off until you turn it on in Settings > Assistant. Then say
+its name and ask, or press Control-Option-A. It needs macOS 26 and Apple
+Intelligence. For a natural voice, follow the note on that settings page.
 Screenshots, downloads and Claude Code or Codex alerts are off until you turn
 them on in Settings > Alerts.
 To quit completely, right-click the notch and choose Quit FreeGlyph. Quit is also

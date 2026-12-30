@@ -90,7 +90,7 @@ func meetingLink(in text: String) -> URL? {
 }
 
 /// GET with "+" escaped, since servers read a bare "+" in a query as a space.
-func getJSON<T: Decodable>(_ base: String, _ query: [String: String]) async throws -> T {
+func getData(_ base: String, _ query: [String: String]) async throws -> Data {
     var parts = URLComponents(string: base)!
     parts.queryItems = query.map { URLQueryItem(name: $0, value: $1) }
     parts.percentEncodedQuery = parts.percentEncodedQuery?.replacingOccurrences(of: "+", with: "%2B")
@@ -98,8 +98,9 @@ func getJSON<T: Decodable>(_ base: String, _ query: [String: String]) async thro
     request.setValue("FreeGlyph/1.0", forHTTPHeaderField: "User-Agent")
     let (data, response) = try await URLSession.shared.data(for: request)
     guard (response as? HTTPURLResponse)?.statusCode == 200 else { throw URLError(.badServerResponse) }
-    return try JSONDecoder().decode(T.self, from: data)
+    return data
 }
+func getJSON<T: Decodable>(_ base: String, _ query: [String: String]) async throws -> T { try JSONDecoder().decode(T.self, from: await getData(base, query)) }
 
 /// True when the battery has just fallen to 20% or 10%.
 func batteryWarning(from before: Double?, to now: Double) -> Bool { [0.2, 0.1].contains { (before ?? 1) > $0 && now <= $0 } }

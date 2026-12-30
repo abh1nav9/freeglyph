@@ -1,3 +1,4 @@
+import AVFoundation
 import SwiftUI
 
 /// `FreeGlyph --self-test [folder]` checks the logic and, given a folder, renders each view there as a PNG.
@@ -32,6 +33,7 @@ func selfTest(output: String?) {
     testServersAndSnippets()
     testWatchers()
     testCalls()
+    testVoice()
     precondition(batteryWarning(from: 0.21, to: 0.2) && !batteryWarning(from: 0.2, to: 0.19) && batteryWarning(from: 0.11, to: 0.09) && batteryWarning(from: nil, to: 0.15) && !batteryWarning(from: nil, to: 0.5))
     precondition(headphoneKind("Sam's AirPods Pro") == ("airpodspro", "AirPods Pro") && headphoneKind("WH-1000XM5") == ("headphones", "WH-1000XM5"))
     let report = Data(#"{"SPBluetoothDataType":[{"device_connected":[{"Sam's AirPods Pro":{"device_address":"AA:BB:CC:00:11:22","device_batteryLevelLeft":"85%","device_batteryLevelRight":"80%","device_batteryLevelCase":"10%"}}]}]}"#.utf8)
@@ -69,6 +71,8 @@ func selfTest(output: String?) {
         state.hud = nil
         state.open = true
         for tab in Tab.allCases { state.show(tab); render(tab.rawValue, state.openSize, RootView(state: state)) }
+        state.show(.voice)
+        render("Assistant", state.openSize, RootView(state: state))
         for page in Prefs.shared.layouts.indices { state.showPage(page); render("Layout \(page + 1)", state.openSize, RootView(state: state)) }
         for pane in Prefs.Pane.allCases { Prefs.shared.pane = pane; render("Settings \(pane.rawValue)", CGSize(width: 660, height: 560), SettingsView(state: state)) }
     }
@@ -299,6 +303,29 @@ private func testWatchers() {
         precondition(CGImageDestinationFinalize(writer))
         precondition(FaceImage.read(gif)?.frames.count == 3 && abs(FaceImage.read(gif)!.animation!.duration - 0.6) < 0.01)
     }
+}
+
+private func testVoice() {
+    precondition(question(in: "Hey, Juno, what's 2+2?", after: "juno") == "what's 2+2?" && question(in: "So Juno.", after: "Juno") == "")
+    precondition(question(in: "hey free glyph, hi", after: "FreeGlyph") == "hi" && question(in: "You know what? June. Juno's", after: "Juno") == nil && question(in: "anything", after: " ") == nil)
+    precondition(Expression.of(.resting).moved(toward: .of(.happy), by: 1) == .of(.happy) && Mood(rawValue: "happy") == .happy)
+    precondition(calculate("17 × 6") == "102" && calculate("(1,000 - 1) / 2") == "499.5" && calculate("2^10") == "1024")
+    precondition([calculate("alert(1)"), calculate("1/0"), calculate("")].allSatisfy { $0.hasPrefix("That isn't") })
+
+    // A second from a 48 kHz stereo microphone, in the pieces it arrives in.
+    let mic = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 2)!, wanted = AVAudioFormat(commonFormat: .pcmFormatInt16, sampleRate: 16000, channels: 1, interleaved: true)!
+    var frames = 0, level: Float = 0
+    let microphone = Microphone(wanted) { frames += Int($0.frameLength); level = loudness($0) }
+    for piece in 0..<100 {
+        let sound = AVAudioPCMBuffer(pcmFormat: mic, frameCapacity: 480)!
+        sound.frameLength = 480
+        for i in 0..<480 { for side in 0..<2 { sound.floatChannelData![side][i] = 0.5 * sin(Float(piece * 480 + i) * 2 * .pi * 440 / 48000) } }
+        var sample: CMSampleBuffer?, timing = CMSampleTimingInfo(duration: CMTime(value: 1, timescale: 48000), presentationTimeStamp: .zero, decodeTimeStamp: .invalid)
+        CMSampleBufferCreate(allocator: nil, dataBuffer: nil, dataReady: false, makeDataReadyCallback: nil, refcon: nil, formatDescription: mic.formatDescription, sampleCount: 480, sampleTimingEntryCount: 1, sampleTimingArray: &timing, sampleSizeEntryCount: 0, sampleSizeArray: nil, sampleBufferOut: &sample)
+        precondition(CMSampleBufferSetDataBufferFromAudioBufferList(sample!, blockBufferAllocator: nil, blockBufferMemoryAllocator: nil, flags: 0, bufferList: sound.audioBufferList) == noErr)
+        microphone.hear(sample!)
+    }
+    precondition(abs(frames - 16000) < 200 && abs(level - 0.354) < 0.03, "\(frames) \(level)")
 }
 
 private func testCalls() {

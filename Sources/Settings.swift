@@ -22,7 +22,7 @@ final class Prefs: ObservableObject {
     }
     enum Pane: String, CaseIterable {
         case general = "General", appearance = "Appearance", animation = "Animation", tabs = "Layouts", alerts = "Alerts", music = "Music"
-        case clipboard = "Clipboard", snippets = "Snippets", timer = "Timer", shortcuts = "Shortcuts", weather = "Weather", about = "About"
+        case clipboard = "Clipboard", snippets = "Snippets", timer = "Timer", shortcuts = "Shortcuts", weather = "Weather", voice = "Assistant", about = "About"
         var symbol: String {
             switch self {
             case .general: "gearshape"
@@ -36,6 +36,7 @@ final class Prefs: ObservableObject {
             case .timer: "timer"
             case .shortcuts: "keyboard"
             case .weather: "cloud.sun"
+            case .voice: "waveform"
             case .about: "info.circle"
             }
         }
@@ -82,15 +83,26 @@ final class Prefs: ObservableObject {
     @AppStorage("units") var units = Units.automatic
     @AppStorage("agents") var agents = false
     @AppStorage("autoUpdate") var autoUpdate = true
+    @AppStorage("voice") var voice = false // it makes macOS ask for the microphone
+    @AppStorage("voiceName") var voiceName = "Iris"
+    @AppStorage("voiceWake") var voiceWake = true
+    @AppStorage("voiceOnline") var voiceOnline = true
+    @AppStorage("voiceVoice") var voiceVoice = "" // an identifier; empty is the best one installed
+    @AppStorage("voiceMouth") var voiceMouth = Companion.Mouth.automatic
+    @AppStorage("voiceBrows") var voiceBrows = true
+    @AppStorage("voiceBlush") var voiceBlush = true
+    @AppStorage("voiceStrength") var voiceStrength = Companion.Strength.normal
     @Published var pane = Pane.general
 
     /// Assigns each default, because deleting the stored values leaves the cached ones in use. Keep in step with the list above.
     func reset() {
-        (opening, hoverDelay, haptics, display, startTab, menuBarIcon, hud) = (.hover, 0.15, true, .notch, "", true, false)
+        (opening, hoverDelay, haptics, display, startTab, menuBarIcon, hud) = (.hover, 0.15, true, .notch, "", true, true)
         (background, accent, customAccent, panelSize, wings, indicator, flatHeight, layoutText, clipboard, tabOrder, hiddenTabs) = (.glass, .artwork, "#FF9F0A", .standard, true, .bars, 0, "", true, "", "")
         (pasteOnClick, alerts, face, player, focusMinutes, breakMinutes) = (true, true, true, "", 25, 5)
         (faceStyle, facePace, faceFollow, faceBlink, faceTricks, faceColor, opens, screenshots, downloads) = (.classic, .normal, true, true, true, "#FFFFFF", .smooth, false, false)
         (calls, lyrics, lockScreen, timerPresets, units, agents, autoUpdate) = (true, true, false, "5, 10, 25, 45", .automatic, false, true)
+        (voice, voiceName, voiceWake, voiceOnline, voiceVoice) = (false, "Iris", true, true, "")
+        (voiceMouth, voiceBrows, voiceBlush, voiceStrength) = (.automatic, true, true, .normal)
     }
 
     var look: FaceLook { FaceLook(style: faceStyle, pace: facePace, follow: faceFollow, blink: faceBlink, tricks: faceTricks, color: faceColor, image: faceImage) }
@@ -174,6 +186,7 @@ struct SettingsView: View {
                 case .timer: timer
                 case .shortcuts: shortcutList
                 case .weather: weatherForm
+                case .voice: VoiceSettings(voice: state.voice)
                 case .about: about
                 }
             }

@@ -12,8 +12,8 @@ enum Theme {
 
 enum Tab: String, CaseIterable {
     case music = "Music", agenda = "Calendar", shelf = "Shelf", mirror = "Mirror", timer = "Timer"
-    case weather = "Weather", stats = "System", clipboard = "Clipboard", servers = "Servers", agents = "Agents", call = "Call"
-    static let allCases: [Tab] = [.music, .agenda, .shelf, .mirror, .timer, .weather, .stats, .clipboard, .servers, .agents] // a call only shows up during one
+    case weather = "Weather", stats = "System", clipboard = "Clipboard", servers = "Servers", agents = "Agents", call = "Call", voice = "Assistant"
+    static let allCases: [Tab] = [.music, .agenda, .shelf, .mirror, .timer, .weather, .stats, .clipboard, .servers, .agents] // a call only shows up during one, and the assistant once it is on
     var symbol: String {
         switch self {
         case .music: "music.note"
@@ -27,11 +27,12 @@ enum Tab: String, CaseIterable {
         case .servers: "server.rack"
         case .agents: "terminal"
         case .call: "phone.fill"
+        case .voice: "waveform"
         }
     }
     var color: Color {
         switch self {
-        case .timer: Theme.violet
+        case .timer, .voice: Theme.violet
         case .weather: Theme.yellow
         case .stats, .servers: Theme.aqua
         case .shelf, .agents: Theme.blue
@@ -40,7 +41,7 @@ enum Tab: String, CaseIterable {
         }
     }
     /// Takes the whole panel. The others are half-width cards that can be paired.
-    var wide: Bool { [.shelf, .stats, .clipboard, .servers, .agents, .call].contains(self) }
+    var wide: Bool { [.shelf, .stats, .clipboard, .servers, .agents, .call, .voice].contains(self) }
 }
 
 final class AppState: ObservableObject {
@@ -56,7 +57,7 @@ final class AppState: ObservableObject {
     @Published var battery = Battery.read()
     let media = Media(), agenda = Agenda(), shelf = Shelf(), countdown = Countdown(), focus = Focus(), weather = Weather(), resources = Resources()
     let agents = Agents(), clipboard = Clipboard(), shortcuts = Shortcuts(), updates = Updates()
-    let snippets = Snippets(), servers = Servers(), screenshots = Screenshots(), downloads = Downloads(), agentAlerts = AgentAlerts(), calls = Calls()
+    let snippets = Snippets(), servers = Servers(), screenshots = Screenshots(), downloads = Downloads(), agentAlerts = AgentAlerts(), calls = Calls(), voice = Voice()
     var showSettings: (Prefs.Pane?) -> Void = { _ in }
     var showPanel: () -> Void = {}
     var paste: () -> Void = {}
@@ -369,6 +370,7 @@ struct OpenView: View {
         case .servers: ServersView(servers: state.servers)
         case .agents: AgentsView(agents: state.agents, alerts: state.agentAlerts) { state.showSettings(.alerts) }
         case .call: CallView(calls: calls)
+        case .voice: VoiceView(voice: state.voice) { state.showSettings(.voice) }
         }
     }
 
@@ -381,6 +383,7 @@ struct OpenView: View {
             ForEach(tabs.filter { !right.contains($0) }, id: \.self, content: button)
             Spacer(minLength: state.notch.width)
             if calls.call != nil { button(.call) }
+            if prefs.voice { button(.voice) }
             ForEach(tabs.filter(right.contains), id: \.self, content: button)
             HeaderButton(label: "Settings", symbol: "gearshape.fill", color: .white, selected: false) { state.showSettings(nil) }
             if let battery = state.battery { BatteryRing(battery: battery) }
@@ -388,7 +391,7 @@ struct OpenView: View {
     }
     private func button(_ tab: Tab) -> some View {
         let selected = state.page == nil && state.slots.contains(tab)
-        return HeaderButton(label: tab.rawValue, symbol: tab.symbol, title: tab == .agents && calls.call == nil ? "Agents" : nil, color: tab.color, selected: selected) {
+        return HeaderButton(label: tab.rawValue, symbol: tab.symbol, title: tab == .agents && calls.call == nil && !prefs.voice ? "Agents" : nil, color: tab.color, selected: selected) {
             if selected { state.showPage(0) } else { state.show(tab) }
         }
     }

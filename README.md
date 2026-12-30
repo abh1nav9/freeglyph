@@ -18,6 +18,7 @@ Needs macOS 14 or later, on Apple silicon or Intel. Macs without a notch get one
 
 - **Music:** controls and lyrics for whatever is playing. When several apps play, pick one from the list.
 - **Calls:** the app, the time and a mute button that works in every call app, shown while you're on one.
+- **Assistant:** say its name, ask a question and hear the answer, from a face with expressions you can customise. It uses the models built into macOS 26 on Macs with Apple Intelligence, and can look things up.
 - **Clipboard:** the last 50 things you copied, with search, pins and snippets.
 - **Shelf:** drop files, links and text there and drag them out somewhere else. Screenshots and downloads can arrive by themselves.
 - **Agents:** alerts when Claude Code or Codex finishes or needs approval, and tokens used per day.
@@ -31,10 +32,11 @@ Needs macOS 14 or later, on Apple silicon or Intel. Macs without a notch get one
 | ⌃⌥V | Searches the clipboard |
 | ⌃⌥T | Copies text from the screen |
 | ⌃⌥M | Mutes the microphone in a call |
+| ⌃⌥A | Talks to the assistant, or stops it |
 
 ![The open notch, showing music beside the weather](website/img/music.webp)
 
-Screenshots, downloads and agent alerts are off until you turn them on in Settings > Alerts.
+Screenshots, downloads and agent alerts are off until you turn them on in Settings > Alerts. The assistant is off until you turn it on in Settings > Assistant.
 
 ## Permissions and privacy
 
@@ -45,12 +47,15 @@ macOS asks for each permission when a feature first needs it. Everything else wo
 | Accessibility | Pasting for you, and hiding the macOS volume and brightness overlay |
 | Screen Recording | Copying text from the screen |
 | Desktop and Downloads folders | Putting screenshots and downloads on the shelf |
+| Microphone | Hearing your question, only if you turn on the assistant |
 | Calendars, Reminders, Camera | The calendar and the mirror |
 | Automation | Pausing Spotify or Apple Music while another app plays |
 
-Calls need no permission: macOS says which app is using the microphone, and FreeGlyph never listens.
+Calls need no permission: macOS says which app is using the microphone, and FreeGlyph never listens to them. The assistant turns its microphone off during a call and while the screen is locked.
 
-There is no account and no tracking. The app goes online for lyrics (song details to lrclib.net), weather (the city you search for to open-meteo.com) and a daily check for a new version on GitHub. Clipboard history is kept in memory and gone when you quit. Pinned items and snippets are saved unencrypted on your Mac.
+The assistant turns speech into text and thinks of the answer on your Mac, and saves neither. With lookups on, it sends search words from your question to Wikipedia, Google News or open-meteo.com. To answer to its name it keeps the microphone on, so macOS shows its orange dot. Its answers can be wrong.
+
+There is no account and no tracking. The app goes online for lyrics (song details to lrclib.net), weather (the city you search for to open-meteo.com), the assistant's lookups and a daily check for a new version on GitHub. Clipboard history is kept in memory and gone when you quit. Pinned items and snippets are saved unencrypted on your Mac.
 
 Agent alerts add hooks to `~/.claude/settings.json` or `~/.codex/hooks.json`. A copy of the file is kept beside it, and turning alerts off removes only those hooks. In Codex, type `/hooks` to approve them.
 

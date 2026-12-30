@@ -52,6 +52,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private lazy var lockScreen = LockScreen(media: state.media)
     private var hudTimer: Timer?, menuOpen = false, hoverPending = false, closing = false, lastBattery: Battery?
     private var updateItem: NSMenuItem?
+    @Published private var locked = false
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         // One above the menu bar's own window, which can otherwise end up in front after a Space switch and block hovering.
@@ -132,6 +133,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             self?.state.screenshots.enabled = Prefs.shared.screenshots
             self?.state.downloads.enabled = Prefs.shared.downloads
             self?.state.calls.enabled = Prefs.shared.calls
+            self?.state.voice.refresh()
         }.store(in: &watchers)
         // The notch must stay open while one of its context menus is up.
         center.publisher(for: NSMenu.didBeginTrackingNotification).sink { [weak self] _ in self?.menuOpen = true }.store(in: &watchers)
@@ -154,17 +156,26 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 guard let call = state.calls.call else { return show(Hud(symbol: "mic.slash.fill", level: nil, label: "No call right now")) }
                 state.calls.toggleMute()
                 show(Hud(symbol: state.calls.muted ? "mic.slash.fill" : "mic.fill", level: nil, label: state.calls.muted ? "Microphone off" : "Microphone on", warning: state.calls.muted, detail: call.name, tab: .call))
+            case .talk:
+                guard Prefs.shared.voice else { return state.showSettings(.voice) }
+                if state.voice.active { return close() }
+                state.voice.talk()
+                open(.voice, hold: !state.voice.active)
             }
         }
         state.shortcuts.register()
+        state.voice.onWake = { [weak self] in self?.open(.voice) }
+        state.calls.$call.map { $0 != nil }.combineLatest($locked).receive(on: DispatchQueue.main).sink { [weak self] in self?.state.voice.paused = $0 || $1 }.store(in: &watchers)
 
         let system = DistributedNotificationCenter.default()
         system.publisher(for: Notification.Name("com.apple.screenIsLocked")).receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.mediaKeys.paused = true
+            self?.locked = true
             if Prefs.shared.lockScreen { self?.lockScreen.show() }
         }.store(in: &watchers)
         system.publisher(for: Notification.Name("com.apple.screenIsUnlocked")).receive(on: DispatchQueue.main).sink { [weak self] _ in
             self?.mediaKeys.paused = false
+            self?.locked = false
             self?.lockScreen.hide()
         }.store(in: &watchers)
 
@@ -244,7 +255,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         hudTimer = Timer.scheduledTimer(withTimeInterval: seconds, repeats: false) { [weak self] _ in self?.state.hud = nil }
     }
 
-    func applicationWillTerminate(_ notification: Notification) { state.media.stop(); state.clipboard.clear(); state.agentAlerts.stop(); state.calls.stop() }
+    func applicationWillTerminate(_ notification: Notification) { state.media.stop(); state.clipboard.clear(); state.agentAlerts.stop(); state.calls.stop(); state.voice.paused = true }
 
     @objc func layout() {
         let builtIn = Prefs.shared.display == .notch ? NSScreen.screens.first { $0.safeAreaInsets.top > 0 } : nil
@@ -291,13 +302,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // Polling also covers file drags, which send no mouse-exited events.
         let timer = Timer(timeInterval: 0.2, repeats: true) { [weak self] _ in
             guard let self else { return }
-            let inside = pickingFiles || panel.frame.insetBy(dx: -8, dy: -8).contains(NSEvent.mouseLocation)
+            let inside = pickingFiles || (state.voice.active && state.slots == [.voice]) || panel.frame.insetBy(dx: -8, dy: -8).contains(NSEvent.mouseLocation)
             // Keep it open while someone is typing in it, until they click somewhere else.
             let typing = panel.isKeyWindow && (state.typing || !state.query.isEmpty)
             if inside || (typed && !typing) { hold = false }
             typed = typing
             outside = inside || hold || typing || menuOpen || NSEvent.pressedMouseButtons != 0 ? 0 : outside + 1
-            if outside >= (tab == .timer ? 25 : 2) { close() } // a finished timer stays up for 5 seconds
+            let slow = tab == .timer || (state.slots == [.voice] && !state.voice.problem.isEmpty) // time to read what happened
+            if outside >= (slow ? 25 : 2) { close() }
         }
         RunLoop.main.add(timer, forMode: .common)
         closer = timer
@@ -308,6 +320,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
     func close() {
         closer?.invalidate()
+        if state.voice.active { state.voice.stop() } // closing it is also how to interrupt
         let seconds = reduceMotion ? 0 : Prefs.shared.opens.closing
         withAnimation(seconds > 0 ? .easeOut(duration: seconds) : nil) { state.open = false }
         (state.typing, state.query) = (false, "")

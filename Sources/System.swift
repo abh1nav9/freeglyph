@@ -262,7 +262,7 @@ final class MediaKeys {
 
 /// System-wide keyboard shortcuts. These need no permission.
 final class Shortcuts: ObservableObject {
-    enum Action: String, CaseIterable { case toggle = "Open or close", play = "Play or pause", next = "Next track", previous = "Previous track", clipboard = "Show clipboard", text = "Copy text from the screen", mute = "Mute the microphone in a call" }
+    enum Action: String, CaseIterable { case toggle = "Open or close", play = "Play or pause", next = "Next track", previous = "Previous track", clipboard = "Show clipboard", text = "Copy text from the screen", mute = "Mute the microphone in a call", talk = "Talk to the assistant" }
     struct Combo: Codable, Equatable { let key: UInt32, modifiers: UInt32, label: String }
 
     @Published private(set) var combos: [String: Combo] = UserDefaults.standard.data(forKey: "shortcuts")
@@ -270,7 +270,8 @@ final class Shortcuts: ObservableObject {
         ?? [Action.toggle.rawValue: Combo(key: UInt32(kVK_ANSI_G), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥G"),
             Action.clipboard.rawValue: Combo(key: UInt32(kVK_ANSI_V), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥V"),
             Action.text.rawValue: Combo(key: UInt32(kVK_ANSI_T), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥T"),
-            Action.mute.rawValue: Combo(key: UInt32(kVK_ANSI_M), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥M")]
+            Action.mute.rawValue: Combo(key: UInt32(kVK_ANSI_M), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥M"),
+            Action.talk.rawValue: Combo(key: UInt32(kVK_ANSI_A), modifiers: UInt32(controlKey | optionKey), label: "⌃⌥A")]
     @Published private(set) var recording: Action?
     @Published private(set) var message = ""
     var perform: (Action) -> Void = { _ in }

@@ -2,6 +2,14 @@
 
 Each version's list becomes its release notes on GitHub and on the website.
 
+## 1.5
+
+- A voice assistant you can call by name. Say "Iris", or any name you choose, then ask, and the answer is spoken. Turn it on in Settings > Assistant. Control-Option-A talks to it without the name.
+- It uses the models built into macOS 26, so there is nothing to download, no account and no limit. It needs a Mac with Apple Intelligence.
+- It has a face that listens, thinks, talks along and shows how it feels about the answer. Choose its eyes, mouth, colour, eyebrows, blush and how big its expressions are.
+- It can check Wikipedia, Google News and the weather when an answer needs it. You can turn that off.
+- Resetting the settings no longer turns off the volume and brightness display.
+
 ## 1.4.1
 
 - A new icon: the notch, keeping an eye on the valley from the new website.
